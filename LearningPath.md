@@ -38,3 +38,8 @@ Crea una carpeta llamada prisma en la raíz del proyecto, dentro crea otro archi
 pnpm prisma migrate dev --name init
 ```
 Una vez que guardes el archivo, ejecuta en tu terminal para aplicar los cambios a la base de datos local SQLite
+
+
+```bash
+npx prisma generate
+```
