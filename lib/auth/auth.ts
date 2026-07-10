@@ -4,7 +4,12 @@ import { SignJWT, jwtVerify } from "jose";
 // Declaramos nuestra JWT Secret
 const JWT_SECRET = process.env.JWT_SECRET || "llave_secreta_por_defecto_para_desarrollo_12345";
 // Convertimos el Secret a Uint8Array requerido para jose
-const key = new TextEncoder().encode(JWT_SECRET)
+const key = new TextEncoder().encode(JWT_SECRET);
+
+export type Payload = {
+    userId: string;
+    username: string;
+}
 
 /**
  * Hashear la contraseña
@@ -44,7 +49,7 @@ export async function signJWT(payload: { userId: string, username: string }) {
  * @param token
  * @returns 
  */
-export async function verifyToken(token: string) {
+export async function verifyToken(token: string): Promise<Payload> {
     try {
         const { payload } = await jwtVerify(token, key, {
             algorithms: ["HS256"],

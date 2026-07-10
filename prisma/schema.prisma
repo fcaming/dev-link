@@ -16,7 +16,7 @@ model User {
   email     String   @unique
   password  String
   name      String
-  username  String
+  username  String   @unique
   createdAt DateTime @default(now())
   updateAt  DateTime @updatedAt
   links     Link[]
@@ -46,4 +46,6 @@ model ClickLog {
   referrer  String? // De donde viene el usuario (LinkedIn, Github)
   userAgent String? // Navegador/Dispositivo utilizado
   timestamp DateTime @default(now())
+  createdAt DateTime @default(now())
+  updateAt  DateTime @updatedAt
 }
